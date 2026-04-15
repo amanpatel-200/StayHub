@@ -6,7 +6,7 @@ export const authDataContext = createContext();
 
 // Context provider component
 const AuthContext = ({ children }) => {
-    const serverUrl = "http://localhost:3000";
+    const serverUrl = "https://stayhub-aa1a.onrender.com";
     const [loading,setLoading] = useState(false)
     const value = { serverUrl ,
         loading,setLoading
