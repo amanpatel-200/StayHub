@@ -26,7 +26,8 @@ const ListingContext = ({ children }) => {
   const [data , setListingData] = useState([]);
   const [newdata , setListingNewdata] = useState([])
   const [cardDetails , setCardDetails] = useState(null);
-   const [search , setSearch] = useState([]);
+  const [search , setSearch] = useState([]);
+  const [loading, setLoading] = useState(true);
   const { serverUrl } = useContext(authDataContext);
   
   const handleAddListing = async (navigate) => {
@@ -70,12 +71,15 @@ const ListingContext = ({ children }) => {
     }
   };
   const getListing= async()=>{
+    setLoading(true);
     try {
       let result = await axios.get(serverUrl+"/api/listing/get",{withCredentials:true})
       setListingData(result.data)
       setListingNewdata(result.data);
     } catch (error) {
       console.log(error)
+    } finally {
+      setLoading(false);
     }
   }
   const handleViewCard = async (id , navigate)=>{
@@ -122,7 +126,8 @@ const ListingContext = ({ children }) => {
     cardDetails,setCardDetails,
     updating, setUpdating,
     deleting,setDeleting,
-    search,setSearch,handleSearch
+    search,setSearch,handleSearch,
+    loading
   };
 
   return (
